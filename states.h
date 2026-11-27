@@ -1,6 +1,7 @@
 #ifndef STATES_H_
 #define STATES_H_
 
+void init_lora_state(void);
 void wait_calibrate_state(void);
 void calibrate_state(void);
 void wait_dispense_state(void);
