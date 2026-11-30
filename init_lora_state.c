@@ -14,7 +14,6 @@ void init_lora_state(void)
    gpio_set_function(UART_RX_PIN, GPIO_FUNC_UART);
    bool connected = false;
    char buffer[BUFFER_SIZE];
-   printf("xd\n");
    for (int attempt = 0; attempt < 5; attempt++) {
       uart_flush(UART_ID);
       uart_puts(UART_ID, "AT\r\n");
