@@ -1,9 +1,35 @@
 #include "states.h"
-
-#define UART_ID uart0
-#define BAUD_RATE 9600
-#define UART_TX_PIN 0
-#define UART_RX_PIN 1
+#include "hardware/uart.h"
+#include <stdio.h>
+#include "uart.h"
+#include "hardware/gpio.h"
+#include "pico/stdlib.h"
+#include <string.h>
+#include <stdbool.h>
 
 void init_lora_state(void)
-{}
+{
+   printf("init_lora_state\n");
+   uart_init(UART_ID, BAUD_RATE);
+   gpio_set_function(UART_TX_PIN, GPIO_FUNC_UART);
+   gpio_set_function(UART_RX_PIN, GPIO_FUNC_UART);
+   bool connected = false;
+   char buffer[BUFFER_SIZE];
+   printf("xd\n");
+   for (int attempt = 0; attempt < 5; attempt++) {
+      printf("doing attempts\n");
+      uart_flush(UART_ID);
+      uart_puts(UART_ID, "AT\r\n");
+      int len = uart_read_line_timeout(UART_ID, buffer, BUFFER_SIZE, TIMEOUT);
+      if (len > 0 && strstr(buffer, "+AT: OK") != NULL) {
+         connected = true;
+         break;
+      }
+   }
+    
+   if (connected) {
+      printf("Connected to LoRa module\n");
+   } else {
+      printf("module not responding\n");
+   }
+}
