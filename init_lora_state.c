@@ -9,7 +9,6 @@
 
 void init_lora_state(void)
 {
-   printf("init_lora_state\n");
    uart_init(UART_ID, BAUD_RATE);
    gpio_set_function(UART_TX_PIN, GPIO_FUNC_UART);
    gpio_set_function(UART_RX_PIN, GPIO_FUNC_UART);
@@ -17,7 +16,6 @@ void init_lora_state(void)
    char buffer[BUFFER_SIZE];
    printf("xd\n");
    for (int attempt = 0; attempt < 5; attempt++) {
-      printf("doing attempts\n");
       uart_flush(UART_ID);
       uart_puts(UART_ID, "AT\r\n");
       int len = uart_read_line_timeout(UART_ID, buffer, BUFFER_SIZE, TIMEOUT);
