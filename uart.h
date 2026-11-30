@@ -4,10 +4,10 @@
 #include "hardware/uart.h"
 #include "pico/stdlib.h"
 
-#define UART_ID uart0
+#define UART_ID uart1
 #define BAUD_RATE 9600
-#define UART_TX_PIN 0
-#define UART_RX_PIN 1
+#define UART_TX_PIN 4
+#define UART_RX_PIN 5
 
 #define TIMEOUT 500000
 #define BUFFER_SIZE 128
