@@ -1,9 +1,15 @@
 #ifndef STATES_H_
 #define STATES_H_
 
-void init_lora_state(void);
+typedef struct State State;
+typedef State (*state_func)(void);
+
+struct State {
+    state_func next;
+};
+State init_lora_state(void);
 void wait_calibrate_state(void);
-void calibrate_state(void);
+State calibrate_state(void);
 void wait_dispense_state(void);
 void dispense_state(void);
 void detect_pill_state(void);

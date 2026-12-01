@@ -7,7 +7,7 @@
 #include <string.h>
 #include <stdbool.h>
 
-void init_lora_state(void)
+State init_lora_state(void)
 {
    uart_init(UART_ID, BAUD_RATE);
    gpio_set_function(UART_TX_PIN, GPIO_FUNC_UART);
@@ -26,7 +26,9 @@ void init_lora_state(void)
     
    if (connected) {
       printf("Connected to LoRa module\n");
+      return (State){.next = calibrate_state};
    } else {
       printf("module not responding\n");
+      return (State){.next = NULL};
    }
 }
