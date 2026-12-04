@@ -18,11 +18,38 @@ const uint8_t motor_instructions[8] = {
    0b1001
 };
 
+static int numberOfSteps = 0;
+
+int getNumberOfSteps(){
+   return numberOfSteps + offset;
+}
+
+void setNumberOfSteps(int amount){
+   numberOfSteps = amount;
+}
+
 void turn(){
    for (int step = 0; step < 8; step++) {
        for (int i = 0; i < 4; i++) {
            gpio_put(pins[i], (motor_instructions[step] >> i) & 1);
        }
        sleep_ms(1);
+   }
+}
+
+
+void run(int n){
+   int cycle = n * numberOfSteps / division / steps;
+   printf("%d\n", cycle);
+   for(int i = 0; i < cycle; i++){
+      turn();
+   }
+}
+
+void runWithOffset(int n){
+   int cycle = n * getNumberOfSteps() / division / steps;
+   printf("%d\n", cycle);
+   for(int i = 0; i < cycle; i++){
+      turn();
    }
 }

@@ -8,7 +8,7 @@
 
 State calibrate_state(void)
 {
-   printf("calibrate...");
+   printf("calibrate...\n");
 
    gpio_init(pinOpto);
    gpio_set_dir(pinOpto, GPIO_IN);
@@ -24,11 +24,13 @@ State calibrate_state(void)
    gpio_set_dir(pinC, GPIO_OUT);
    gpio_set_dir(pinD, GPIO_OUT);
 
+   int numberOfSteps = 0;
+
    while(gpio_get(pinOpto) == true){
       turn();
    }
 
-   for(int i = 0; i < 3; i++){
+   for(int i = 0; i < 2; i++){
       int temp = 0;
       while(gpio_get(pinOpto) == false){
          turn();
@@ -39,6 +41,10 @@ State calibrate_state(void)
          temp++;
       }
       temp = temp * 8;
+      numberOfSteps += temp;
    }
+   int meanNumberOfSteps = numberOfSteps / 2;
+   setNumberOfSteps(meanNumberOfSteps);
+   runWithOffset(8);
    return (State){.next = dispense_state};
 }
