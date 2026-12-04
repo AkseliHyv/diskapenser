@@ -26,6 +26,8 @@ add_executable(${PROJECT_NAME}
     main.c
     init_lora_state.c
     calibrate_state.c
+    dispense_state.c
+    motor.c
 )
 
 # Create map/bin/hex/uf2 files

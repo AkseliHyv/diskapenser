@@ -11,7 +11,7 @@ State init_lora_state(void);
 void wait_calibrate_state(void);
 State calibrate_state(void);
 void wait_dispense_state(void);
-void dispense_state(void);
+State dispense_state(void);
 void detect_pill_state(void);
 
 #endif // HEADERS_H_
