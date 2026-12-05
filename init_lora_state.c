@@ -26,7 +26,7 @@ State init_lora_state(void)
     
    if (connected) {
       printf("Connected to LoRa module\n");
-      return (State){.next = calibrate_state};
+      return (State){.next = wait_calibrate_state};
    } else {
       printf("module not responding\n");
       return (State){.next = NULL};
