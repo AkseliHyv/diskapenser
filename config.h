@@ -16,6 +16,19 @@
 #define pinC 6
 #define pinD 13
 
+// -- I2C -- //
+#define I2C i2c0
+#define I2C_BAUD 100000
+#define I2C_SDA_PIN 16
+#define I2C_SCL_PIN 17
+
+// -- EEPROM -- //
+#define I2C_ADDRESS 0x50
+#define WRITE_DELAY_MS 5
+#define STATE_ADDRESS 0x7FC0
+#define STATE_SIZE 2
+#define NO_STORED_STATE 255
+
 // -- TIMING -- //
 #define DISPENSE_WAIT_US 30000000
 #define DETECT_WAIT_US 2500000

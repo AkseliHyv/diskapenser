@@ -28,6 +28,7 @@ add_executable(${PROJECT_NAME}
     calibrate_state.c
     dispense_state.c
     motor.c
+    eeprom.c
 )
 
 # Create map/bin/hex/uf2 files

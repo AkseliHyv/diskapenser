@@ -4,6 +4,7 @@
 #include <stdio.h>
 #include <stdbool.h>
 #include "pico/stdlib.h"
+#include "hardware/i2c.h"
 
 static state_func current_state = init_lora_state;
 
@@ -22,7 +23,13 @@ int main(void)
    gpio_set_dir(SENSOR_PIN, GPIO_IN);
 
    gpio_pull_up(SENSOR_PIN);
+   gpio_pull_up(I2C_SDA_PIN);
+   gpio_pull_up(I2C_SCL_PIN);
 
+   i2c_init(I2C, I2C_BAUD);
+   gpio_set_function(I2C_SDA_PIN, GPIO_FUNC_I2C);
+   gpio_set_function(I2C_SCL_PIN, GPIO_FUNC_I2C);
+   
    printf("Started\n");
 
    while (true)
