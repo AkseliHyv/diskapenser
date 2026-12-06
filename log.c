@@ -1,4 +1,5 @@
 #include "eeprom.h"
+#include "log.h"
 #include "config.h"
 #include <stdio.h>
 #include <stdbool.h>
