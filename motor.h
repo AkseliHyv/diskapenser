@@ -1,7 +1,7 @@
 #ifndef MOTOR_H_
 #define MOTOR_H_
 
-#define offset 150
+#define offset 140
 #define division 8
 #define steps 8
 #define pinOpto 28
