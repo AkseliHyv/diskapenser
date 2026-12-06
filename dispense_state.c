@@ -32,7 +32,7 @@ State dispense_state(void)
    {
       rotations = 0;
       last_rotation_us = 0;
-      return (State){.next = init_lora_state}; // Swap to wait_calibrate_state once implemented
+      return (State){.next = wait_calibrate_state};
    }
 
    if (current_time_us - last_rotation_us > DETECT_WAIT_US && awaiting_pill)

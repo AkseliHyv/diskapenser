@@ -25,6 +25,7 @@ add_compile_options(-Wall
 add_executable(${PROJECT_NAME} 
     main.c
     wait_calibrate_state.c
+    wait_dispense_state.c
     init_lora_state.c
     calibrate_state.c
     dispense_state.c
