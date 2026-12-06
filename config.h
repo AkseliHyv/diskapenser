@@ -29,6 +29,12 @@
 #define STATE_SIZE 2
 #define NO_STORED_STATE 255
 
+// -- LOG -- //
+#define LOG_ENTRY_SIZE 64
+#define LOG_ENTRY_AMOUNT 32
+#define LOG_STRING_SIZE 62
+#define NO_FREE_ENTRIES -1
+
 // -- TIMING -- //
 #define DISPENSE_WAIT_US 30000000
 #define DETECT_WAIT_US 2500000

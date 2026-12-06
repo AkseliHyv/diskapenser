@@ -29,6 +29,7 @@ add_executable(${PROJECT_NAME}
     dispense_state.c
     motor.c
     eeprom.c
+    log.c
 )
 
 # Create map/bin/hex/uf2 files
