@@ -3,6 +3,7 @@
 #include "pico/stdlib.h"
 #include "hardware/gpio.h"
 #include <time.h>
+#include "config.h"
 #include "motor.h"
 
 const uint pins[4] = {pinA, pinB, pinC, pinD};
@@ -21,7 +22,7 @@ const uint8_t motor_instructions[8] = {
 static int numberOfSteps = 0;
 
 int getNumberOfSteps(){
-   return numberOfSteps + offset;
+   return numberOfSteps + OFFSET_CLOCKWISE;
 }
 
 void setNumberOfSteps(int amount){
