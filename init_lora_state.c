@@ -8,7 +8,7 @@
 #include "lora.h"
 #include "uart.h"
 
-State init_lora_state(dispenser_state_t *dispenser)
+bool init_lora_state(void)
 {
    uart_init(UART_ID, BAUD_RATE);
    gpio_set_function(UART_TX_PIN, GPIO_FUNC_UART);
@@ -29,9 +29,9 @@ State init_lora_state(dispenser_state_t *dispenser)
       send_message("AT+CLASS=A\r\n", "+BEACON: DONE");
       send_message("AT+PORT=8\r\n", "+PORT: 8");
       send_message("AT+JOIN\r\n", "+JOIN: Done");
-      return (State){.next = wait_calibrate_state};
+      return true;
    } else {
       printf("Module not responding\n");
-      return (State){.next = NULL};
+      return false;
    }
 }
