@@ -13,10 +13,10 @@ typedef enum {
 typedef struct {
     uint8_t rotations_done;     // +8
     uint8_t currently_turning;  // +8
-    uint16_t steps_per_rev;     // +32
-    uint8_t pill_log[7];        // +8
+    uint16_t steps_per_rev;     // +16
+    uint8_t pill_log[7];        // +56
     uint8_t state;              // +8
-} dispenser_state_t;            // =48 (/61)
+} dispenser_state_t;            // =96
 
 void write_eeprom(const uint16_t address, const uint8_t *data_p, size_t length);
 void read_eeprom(const uint16_t address, uint8_t *data_p, size_t length);
