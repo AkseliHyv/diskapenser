@@ -46,5 +46,5 @@ State calibrate_state(dispenser_state_t *dispenser)
    int meanNumberOfSteps = numberOfSteps / 2;
    setNumberOfSteps(meanNumberOfSteps);
    runWithOffset(8);
-   return (State){.next = dispense_state};
+   return (State){.next = wait_dispense_state};
 }

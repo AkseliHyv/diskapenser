@@ -24,11 +24,15 @@ add_compile_options(-Wall
 # Tell CMake where to find the executable source file
 add_executable(${PROJECT_NAME} 
     main.c
+    wait_calibrate_state.c
+    wait_dispense_state.c
     init_lora_state.c
     calibrate_state.c
     dispense_state.c
     motor.c
     eeprom.c
+    uart.c
+    lora.c
 )
 
 # Create map/bin/hex/uf2 files

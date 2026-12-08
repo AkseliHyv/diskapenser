@@ -32,7 +32,7 @@ State dispense_state(dispenser_state_t *dispenser)
    {
       rotations = 0;
       last_rotation_us = 0;
-      return (State){.next = init_lora_state}; // Swap to wait_calibrate_state once implemented
+      return (State){.next = wait_calibrate_state};
    }
 
    if (last_rotation_us == 0)
