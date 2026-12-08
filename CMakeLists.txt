@@ -30,6 +30,8 @@ add_executable(${PROJECT_NAME}
     calibrate_state.c
     dispense_state.c
     motor.c
+    uart.c
+    lora.c
 )
 
 # Create map/bin/hex/uf2 files
