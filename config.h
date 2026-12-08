@@ -28,11 +28,15 @@
 #define WRITE_DELAY_MS 5
 #define STATE_ADDRESS 0x7FC0
 
-
 // -- TIMING -- //
 #define DISPENSE_WAIT_US 30000000
 #define DETECT_WAIT_US 2500000
 #define BLINK_SPEED_MS 750          // Time spent on off/on state
 #define BLINK_TIMES 5
+
+// -- OTHER -- //
+#define PILL_HIT 1
+#define PILL_NOT_HIT 2
+#define PILL_HIT_UNKNOWN 0
 
 #endif // CONFIG_H_
