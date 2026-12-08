@@ -64,17 +64,3 @@ void runWithOffset(int n){
       turn();
    }
 }
-
-void recalibrate(uint8_t revert_to) {
-   while (gpio_get(pinOpto))
-   {
-      turn_backwards();
-   }
-
-   for (int i = 0; i < OFFSET_CCLOCKWISE / 8; i++)
-   {
-      turn_backwards();
-   }
-
-   run(revert_to);
-}

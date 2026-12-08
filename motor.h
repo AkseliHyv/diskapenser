@@ -15,6 +15,5 @@ void turn_backwards(void);
 
 void run(int n);
 void runWithOffset(int n);
-void recalibrate(uint8_t revert_to);
 
 #endif // HEADERS_H_

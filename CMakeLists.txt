@@ -29,6 +29,7 @@ add_executable(${PROJECT_NAME}
     init_lora_state.c
     calibrate_state.c
     dispense_state.c
+    recalibrate_state.c
     motor.c
     eeprom.c
     uart.c
