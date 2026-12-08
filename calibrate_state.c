@@ -7,10 +7,12 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include "pico/stdlib.h"
+#include "lora.h"
 
 State calibrate_state(dispenser_state_t *dispenser)
 {
    printf("calibrate...\n");
+
    int numberOfSteps = 0;
 
    while(gpio_get(pinOpto) == true){

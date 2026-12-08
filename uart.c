@@ -24,15 +24,15 @@ int uart_read_line_timeout(uart_inst_t *uart, char *buffer, size_t max_len, uint
          }
          if (c == '\n') {
             buffer[idx] = '\0';
-            return overflow == 0 ? -1 : 0;
+            return overflow == 0 ? 1 : 0;
          }
          if (idx < max_len - 1) {
             buffer[idx++] = c;
          }else{
-            overflow = 1;
+            overflow = 0;
          }
       }
    }
    buffer[idx] = '\0';
-   return -1;
+   return 1;
 }

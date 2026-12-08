@@ -25,8 +25,8 @@ bool init_lora_state(void)
    if (connected) {
       printf("Connected to LoRa module\n");
       send_message("AT+MODE=LWOTAA\r\n", "+MODE: LWOTAA");
-      send_message("AT+KEY=APPKEY,'72b6861c3f8205643ec6223cf4b71a01'\r\n", "+KEY: APPKEY 72b6861c3f8205643ec6223cf4b71a01");
-      send_message("AT+CLASS=A\r\n", "+BEACON: DONE");
+      send_message("AT+KEY=APPKEY,\"72b6861c3f8205643ec6223cf4b71a01\"\r\n", "+KEY: APPKEY 72b6861c3f8205643ec6223cf4b71a01");
+      send_message("AT+CLASS=A\r\n", "+CLASS: A");
       send_message("AT+PORT=8\r\n", "+PORT: 8");
       send_message("AT+JOIN\r\n", "+JOIN: Done");
       return true;

@@ -3,6 +3,7 @@
 #include <stdbool.h>
 #include "pico/stdlib.h"
 #include "hardware/gpio.h"
+#include "lora.h"
 
 #define CALIB_BUTTON_PIN   9
 #define WAIT_LED_PIN       20
@@ -22,7 +23,8 @@ State wait_calibrate_state(dispenser_state_t *dispenser)
     gpio_pull_up(CALIB_BUTTON_PIN);
     gpio_init(WAIT_LED_PIN);
     gpio_set_dir(WAIT_LED_PIN, GPIO_OUT);
-
+      
+      send_message("AT+MSG=\"Waiting on calibration\"", "+MSG: Done");
     printf("Waiting for calibration: press SW_0\n");
     while (calib_button_pressed()) {
         sleep_ms(WAIT_POLL_MS);

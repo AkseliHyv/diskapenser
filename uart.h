@@ -9,7 +9,7 @@
 #define UART_TX_PIN 4
 #define UART_RX_PIN 5
 
-#define TIMEOUT 500000
+#define TIMEOUT 25000000
 #define BUFFER_SIZE 128
 
 void uart_flush(uart_inst_t *uart);
