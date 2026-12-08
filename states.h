@@ -1,17 +1,18 @@
 #ifndef STATES_H_
 #define STATES_H_
+#include "eeprom.h"
 
 typedef struct State State;
-typedef State (*state_func)(void);
+typedef State (*state_func)(dispenser_state_t *);
 
 struct State {
     state_func next;
 };
 
-State init_lora_state(void);
-void wait_calibrate_state(void);
-State calibrate_state(void);
-void wait_dispense_state(void);
-State dispense_state(void);
+State init_lora_state(dispenser_state_t *dispenser);
+void wait_calibrate_state(dispenser_state_t *dispenser);
+State calibrate_state(dispenser_state_t *dispenser);
+void wait_dispense_state(dispenser_state_t *dispenser);
+State dispense_state(dispenser_state_t *dispenser);
 
 #endif // HEADERS_H_

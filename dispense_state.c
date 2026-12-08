@@ -14,7 +14,7 @@ static volatile bool pill_msg_pending = false;
 
 static uint8_t leds[3] = {LED_1_PIN, LED_2_PIN, LED_3_PIN};
 
-State dispense_state(void)
+State dispense_state(dispenser_state_t *dispenser)
 {
    static int rotations = 0;
    static uint32_t last_rotation_us = 0;

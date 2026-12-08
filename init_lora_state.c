@@ -7,7 +7,7 @@
 #include <string.h>
 #include <stdbool.h>
 
-State init_lora_state(void)
+State init_lora_state(dispenser_state_t *dispenser)
 {
    uart_init(UART_ID, BAUD_RATE);
    gpio_set_function(UART_TX_PIN, GPIO_FUNC_UART);

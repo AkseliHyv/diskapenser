@@ -6,7 +6,7 @@
 #include <stdio.h>
 #include "pico/stdlib.h"
 
-State calibrate_state(void)
+State calibrate_state(dispenser_state_t *dispenser)
 {
    printf("calibrate...\n");
 
