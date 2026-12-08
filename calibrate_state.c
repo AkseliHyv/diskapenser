@@ -1,4 +1,5 @@
 #include "states.h"
+#include "eeprom.h"
 #include "motor.h"
 #include <stdio.h>
 #include "hardware/gpio.h"
@@ -46,5 +47,10 @@ State calibrate_state(dispenser_state_t *dispenser)
    int meanNumberOfSteps = numberOfSteps / 2;
    setNumberOfSteps(meanNumberOfSteps);
    runWithOffset(8);
+
+   dispenser->steps_per_rev = meanNumberOfSteps;
+   dispenser->state = STATE_CALIBRATED;
+   store_state(dispenser);
+
    return (State){.next = wait_dispense_state};
 }
