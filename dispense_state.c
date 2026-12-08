@@ -1,5 +1,6 @@
 #include "states.h"
 #include "eeprom.h"
+#include "lora.h"
 #include "config.h"
 #include "dispense.h"
 #include <stdio.h>
@@ -28,6 +29,8 @@ State dispense_state(dispenser_state_t *dispenser)
       dispenser->pill_log[dispenser->rotations_done - 1] = PILL_HIT;
       store_state(dispenser);
       printf("Pill detected\n");
+      send_message("AT+MSG=\"Pill dispensed\"", "+MSG: Done");
+
    }
 
    if (dispenser->rotations_done >= PILL_SLOTS && !awaiting_pill)
@@ -41,6 +44,7 @@ State dispense_state(dispenser_state_t *dispenser)
       store_state(dispenser);
 
       last_rotation_us = 0;
+      send_message("AT+MSG=\"dispenser empty\"", "+MSG: Done");
       return (State){.next = wait_calibrate_state};
    }
 
@@ -55,6 +59,7 @@ State dispense_state(dispenser_state_t *dispenser)
       dispenser->pill_log[dispenser->rotations_done - 1] = PILL_NOT_HIT;
       store_state(dispenser);
       printf("Could not detect pill\n");
+      send_message("AT+MSG=\"Pill not dispensed\"", "+MSG: Done");
       handle_blinking();
    }
 
