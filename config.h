@@ -17,6 +17,7 @@
 #define pinC 6
 #define pinD 13
 #define OFFSET_CLOCKWISE 130
+#define OFFSET_CCLOCKWISE 120
 
 // -- I2C -- //
 #define I2C i2c0
