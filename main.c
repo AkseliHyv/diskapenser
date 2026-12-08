@@ -7,6 +7,7 @@
 #include <stdbool.h>
 #include "pico/stdlib.h"
 #include "hardware/i2c.h"
+#include "lora.h"
 
 void init(void);
 
@@ -17,8 +18,8 @@ int main(void)
 {
    init();
    while (!init_lora_state()) {};
-
-   printf("Started\n");
+    
+   send_message("AT+MSG=\"device booted\"", "+MSG: Done");
 
    while (true)
    {
@@ -67,6 +68,7 @@ void init(void)
    if (!read_stored_state(&dispenser))
    {
       printf("Currently stored state is corrupted.\n");
+      send_message("AT+MSG=\"stored state is corrupted\"", "+MSG: Done");
       current_state = wait_calibrate_state;
    }
    else
@@ -74,19 +76,23 @@ void init(void)
       switch (dispenser.state)
       {
          case (STATE_NOT_CALIBRATED):
+            send_message("AT+MSG=\"recovered not calibrated state\"", "+MSG: Done");
             current_state = wait_calibrate_state;
             break;
          case (STATE_CALIBRATED):
+            send_message("AT+MSG=\"recovered calibrating state\"", "+MSG: Done");
             current_state = wait_dispense_state;
             setNumberOfSteps(dispenser.steps_per_rev);
             break;
          case (STATE_DISPENSING):
+            send_message("AT+MSG=\"recovered dispensing state\"", "+MSG: Done");
             current_state = dispense_state;
             setNumberOfSteps(dispenser.steps_per_rev);
             if (dispenser.currently_turning)
             {
-                printf("Device was turned off mid-rotation.\n");
-                current_state = recalibrate_state;
+               printf("Device was turned off mid-rotation.\n");
+               send_message("AT+MSG=\"device was turned off mid-rotation\"", "+MSG: Done");
+               current_state = recalibrate_state;
             }
             break;
          default:
