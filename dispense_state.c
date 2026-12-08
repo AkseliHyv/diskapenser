@@ -35,6 +35,11 @@ State dispense_state(dispenser_state_t *dispenser)
       return (State){.next = init_lora_state}; // Swap to wait_calibrate_state once implemented
    }
 
+   if (last_rotation_us == 0)
+   {
+      last_rotation_us = current_time_us;
+   }
+
    if (current_time_us - last_rotation_us > DETECT_WAIT_US && awaiting_pill)
    {
       awaiting_pill = false;

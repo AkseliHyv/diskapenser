@@ -17,7 +17,6 @@ int main(void)
    printf("Started\n");
 
    init();
-
    if (!read_stored_state(&dispenser))
    {
       printf("Currently stored state is corrupted.\n");

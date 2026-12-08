@@ -20,8 +20,8 @@ typedef struct {
 
 void write_eeprom(const uint16_t address, const uint8_t *data_p, size_t length);
 void read_eeprom(const uint16_t address, uint8_t *data_p, size_t length);
-void store_state(const dispenser_state_t *data_p);
-bool read_stored_state(dispenser_state_t *data_p);
+void store_state(const dispenser_state_t *state);
+bool read_stored_state(dispenser_state_t *state);
 uint16_t crc16(const uint8_t *data_p, size_t length);
 
 #endif // EEPROM_H_
