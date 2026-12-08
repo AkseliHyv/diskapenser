@@ -29,11 +29,7 @@ State init_lora_state(void)
       send_message("AT+CLASS=A\r\n", "+BEACON: DONE");
       send_message("AT+PORT=8\r\n", "+PORT: 8");
       send_message("AT+JOIN\r\n", "+JOIN: Done");
-      
-      printf("xd\n");
-
-      return (State){.next = NULL};
-      //return (State){.next = wait_calibrate_state};
+      return (State){.next = wait_calibrate_state};
    } else {
       printf("Module not responding\n");
       return (State){.next = NULL};
