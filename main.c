@@ -1,13 +1,38 @@
 #include "states.h"
 #include "config.h"
+#include "eeprom.h"
 #include <stdlib.h>
 #include <stdio.h>
 #include <stdbool.h>
 #include "pico/stdlib.h"
+#include "hardware/i2c.h"
 
+void init(void);
+
+static dispenser_state_t dispenser = {0};
 static state_func current_state = init_lora_state;
 
 int main(void)
+{
+   printf("Started\n");
+
+   init();
+   if (!read_stored_state(&dispenser))
+   {
+      printf("Currently stored state is corrupted.\n");
+   }
+
+   while (true)
+   {
+      state_func state = current_state(&dispenser).next;
+      if(state != NULL){
+         current_state = state;
+      }
+   }
+}
+
+// We can move this to a separate file
+void init(void)
 {
    stdio_init_all();
 
@@ -22,14 +47,10 @@ int main(void)
    gpio_set_dir(SENSOR_PIN, GPIO_IN);
 
    gpio_pull_up(SENSOR_PIN);
+   gpio_pull_up(I2C_SDA_PIN);
+   gpio_pull_up(I2C_SCL_PIN);
 
-   printf("Started\n");
-
-   while (true)
-   {
-      state_func state = current_state().next; 
-      if(state != NULL){
-         current_state = state;
-      }
-   }
+   i2c_init(I2C, I2C_BAUD);
+   gpio_set_function(I2C_SDA_PIN, GPIO_FUNC_I2C);
+   gpio_set_function(I2C_SCL_PIN, GPIO_FUNC_I2C);
 }

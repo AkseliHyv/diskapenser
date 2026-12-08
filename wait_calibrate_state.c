@@ -15,7 +15,7 @@ static bool calib_button_pressed(void)
     return !gpio_get(CALIB_BUTTON_PIN);
 }
 
-State wait_calibrate_state(void)
+State wait_calibrate_state(dispenser_state_t *dispenser)
 {
     gpio_init(CALIB_BUTTON_PIN);
     gpio_set_dir(CALIB_BUTTON_PIN, GPIO_IN);

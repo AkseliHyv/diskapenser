@@ -30,6 +30,7 @@ add_executable(${PROJECT_NAME}
     calibrate_state.c
     dispense_state.c
     motor.c
+    eeprom.c
     uart.c
     lora.c
 )

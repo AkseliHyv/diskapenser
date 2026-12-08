@@ -14,7 +14,7 @@ static bool dispense_button_pressed(void)
     return !gpio_get(DISPENSE_BUTTON_PIN);
 }
 
-State wait_dispense_state(void)
+State wait_dispense_state(dispenser_state_t *dispenser)
 {
     gpio_init(DISPENSE_BUTTON_PIN);
     gpio_set_dir(DISPENSE_BUTTON_PIN, GPIO_IN);

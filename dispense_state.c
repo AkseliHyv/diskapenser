@@ -14,7 +14,7 @@ static volatile bool pill_msg_pending = false;
 
 static uint8_t leds[3] = {LED_1_PIN, LED_2_PIN, LED_3_PIN};
 
-State dispense_state(void)
+State dispense_state(dispenser_state_t *dispenser)
 {
    static int rotations = 0;
    static uint32_t last_rotation_us = 0;
@@ -33,6 +33,11 @@ State dispense_state(void)
       rotations = 0;
       last_rotation_us = 0;
       return (State){.next = wait_calibrate_state};
+   }
+
+   if (last_rotation_us == 0)
+   {
+      last_rotation_us = current_time_us;
    }
 
    if (current_time_us - last_rotation_us > DETECT_WAIT_US && awaiting_pill)
