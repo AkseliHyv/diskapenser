@@ -43,5 +43,5 @@ State wait_dispense_state(dispenser_state_t *dispenser)
     store_state(dispenser);
 
     printf("Dispensing started\n");
-    return (State){.next = dispense_state};
+    return (State){.next = dispense_state, .state_name="dispense_state"};
 }

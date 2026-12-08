@@ -34,6 +34,7 @@ add_executable(${PROJECT_NAME}
     eeprom.c
     uart.c
     lora.c
+    states.c
 )
 
 # Create map/bin/hex/uf2 files

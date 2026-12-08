@@ -45,7 +45,7 @@ State dispense_state(dispenser_state_t *dispenser)
 
       last_rotation_us = 0;
       send_message("AT+MSG=\"dispenser empty\"", "+MSG: Done");
-      return (State){.next = wait_calibrate_state};
+      return (State){.next = wait_calibrate_state, .state_name="wait_calibrate_state"};
    }
 
    if (last_rotation_us == 0)
@@ -79,7 +79,7 @@ State dispense_state(dispenser_state_t *dispenser)
       last_rotation_us = current_time_us;
    }
    
-   return (State){.next = NULL};
+   return (State){.next = NULL, .state_name=""};
 }
 
 void handle_blinking(void)

@@ -21,7 +21,6 @@ bool init_lora_state(void)
          break;
       }
    }
-    
    if (connected) {
       printf("Connected to LoRa module\n");
       send_message("AT+MODE=LWOTAA\r\n", "+MODE: LWOTAA");

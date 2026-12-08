@@ -38,7 +38,8 @@ State calibrate_state(dispenser_state_t *dispenser)
 
    dispenser->steps_per_rev = meanNumberOfSteps;
    dispenser->state = STATE_CALIBRATED;
+   send_message("AT+MSG=\"device booted\"", "+MSG: Done");
    store_state(dispenser);
 
-   return (State){.next = wait_dispense_state};
+   return (State){.next = wait_dispense_state, .state_name = "wait_dispense_state"};
 }

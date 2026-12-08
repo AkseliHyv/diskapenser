@@ -21,5 +21,5 @@ State recalibrate_state(dispenser_state_t *dispenser)
     dispenser->currently_turning = 0;
     store_state(dispenser);
 
-    return (State){.next = dispense_state};
+    return (State){.next = dispense_state, .state_name="dispense_state"};
 }

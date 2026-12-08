@@ -6,9 +6,14 @@ typedef struct State State;
 typedef State (*state_func)(dispenser_state_t *);
 
 struct State {
-    state_func next;
+   char* state_name;
+   state_func next;
 };
 
+dispenser_state_t* get_dispenser();
+state_func get_current_state();
+
+void change_state(state_func state, char* state_name);
 bool init_lora_state(void);
 State wait_calibrate_state(dispenser_state_t *dispenser);
 State calibrate_state(dispenser_state_t *dispenser);
