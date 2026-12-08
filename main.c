@@ -86,9 +86,7 @@ void init(void)
             if (dispenser.currently_turning)
             {
                 printf("Device was turned off mid-rotation.\n");
-                recalibrate(dispenser.rotations_done);
-                dispenser.currently_turning = 0;
-                store_state(&dispenser);
+                current_state = recalibrate_state;
             }
             break;
          default:
