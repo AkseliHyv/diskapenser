@@ -26,14 +26,7 @@
 #define I2C_ADDRESS 0x50
 #define WRITE_DELAY_MS 5
 #define STATE_ADDRESS 0x7FC0
-#define STATE_SIZE 2
-#define NO_STORED_STATE 255
 
-// -- LOG -- //
-#define LOG_ENTRY_SIZE 64
-#define LOG_ENTRY_AMOUNT 32
-#define LOG_STRING_SIZE 62
-#define NO_FREE_ENTRIES -1
 
 // -- TIMING -- //
 #define DISPENSE_WAIT_US 30000000
