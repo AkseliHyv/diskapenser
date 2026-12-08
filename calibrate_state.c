@@ -1,6 +1,7 @@
 #include "states.h"
 #include "eeprom.h"
 #include "motor.h"
+#include "config.h"
 #include <stdio.h>
 #include "hardware/gpio.h"
 #include <stdlib.h>

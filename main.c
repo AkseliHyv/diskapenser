@@ -85,7 +85,10 @@ void init(void)
             setNumberOfSteps(dispenser.steps_per_rev);
             if (dispenser.currently_turning)
             {
-                // Handle recalibration
+                printf("Device was turned off mid-rotation.\n");
+                recalibrate(dispenser.rotations_done);
+                dispenser.currently_turning = 0;
+                store_state(&dispenser);
             }
             break;
          default:

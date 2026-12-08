@@ -1,5 +1,6 @@
 #include "eeprom.h"
 #include "config.h"
+#include "states.h"
 #include "hardware/i2c.h"
 #include "hardware/irq.h"
 #include "pico/stdlib.h"

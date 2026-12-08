@@ -3,6 +3,7 @@
 #include "pico/stdlib.h"
 #include "hardware/gpio.h"
 #include <time.h>
+#include "config.h"
 #include "motor.h"
 
 const uint pins[4] = {pinA, pinB, pinC, pinD};
@@ -21,7 +22,7 @@ const uint8_t motor_instructions[8] = {
 static int numberOfSteps = 0;
 
 int getNumberOfSteps(){
-   return numberOfSteps + offset;
+   return numberOfSteps + OFFSET_CLOCKWISE;
 }
 
 void setNumberOfSteps(int amount){
@@ -35,6 +36,16 @@ void turn(){
        }
        sleep_ms(1);
    }
+}
+
+void turn_backwards(void) {
+    for (int step = 7; step >= 0; step--)
+    {
+        for (int i = 0; i < 4; i++) {
+            gpio_put(pins[i], (motor_instructions[step] >> i) & 1);
+        } 
+        sleep_ms(1);
+    }
 }
 
 
@@ -52,4 +63,18 @@ void runWithOffset(int n){
    for(int i = 0; i < cycle; i++){
       turn();
    }
+}
+
+void recalibrate(uint8_t revert_to) {
+   while (gpio_get(pinOpto))
+   {
+      turn_backwards();
+   }
+
+   for (int i = 0; i < OFFSET_CCLOCKWISE / 8; i++)
+   {
+      turn_backwards();
+   }
+
+   run(revert_to);
 }

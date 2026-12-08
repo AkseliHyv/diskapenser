@@ -25,7 +25,7 @@ State dispense_state(dispenser_state_t *dispenser)
    if (pill_msg_pending)
    {
       pill_msg_pending = false;
-      dispenser->pill_log[dispenser->rotations_done - 1] = 1;
+      dispenser->pill_log[dispenser->rotations_done - 1] = PILL_HIT;
       store_state(dispenser);
       printf("Pill detected\n");
    }
@@ -35,7 +35,7 @@ State dispense_state(dispenser_state_t *dispenser)
       dispenser->rotations_done = 0;
       for (int i = 0; i < PILL_SLOTS; i++)
       {
-        dispenser->pill_log[i] = 0;
+        dispenser->pill_log[i] = PILL_HIT_UNKNOWN;
       }
       dispenser->state = STATE_NOT_CALIBRATED;
       store_state(dispenser);
@@ -52,7 +52,7 @@ State dispense_state(dispenser_state_t *dispenser)
    if (current_time_us - last_rotation_us > DETECT_WAIT_US && awaiting_pill)
    {
       awaiting_pill = false;
-      dispenser->pill_log[dispenser->rotations_done - 1] = 0;
+      dispenser->pill_log[dispenser->rotations_done - 1] = PILL_NOT_HIT;
       store_state(dispenser);
       printf("Could not detect pill\n");
       handle_blinking();
