@@ -11,6 +11,7 @@
 #define pinOpto 28
 
 // -- MOTOR -- //
+#define PILL_SLOTS 7
 #define pinA 2
 #define pinB 3
 #define pinC 6

@@ -46,6 +46,7 @@ State wait_calibrate_state(dispenser_state_t *dispenser)
         }
         sleep_ms(WAIT_POLL_MS);
     }
+
     gpio_put(WAIT_LED_PIN, 0);
     printf("Button pressed, starting calibration\n");
     return (State){.next = calibrate_state};

@@ -9,7 +9,7 @@ struct State {
     state_func next;
 };
 
-State init_lora_state(dispenser_state_t *dispenser);
+bool init_lora_state(void);
 State wait_calibrate_state(dispenser_state_t *dispenser);
 State calibrate_state(dispenser_state_t *dispenser);
 State wait_dispense_state(dispenser_state_t *dispenser);

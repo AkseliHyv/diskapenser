@@ -38,6 +38,10 @@ State wait_dispense_state(dispenser_state_t *dispenser)
         sleep_ms(READY_POLL_MS);
     }
     gpio_put(READY_LED_PIN, 0);
+
+    dispenser->state = STATE_DISPENSING;
+    store_state(dispenser);
+
     printf("Dispensing started\n");
     return (State){.next = dispense_state};
 }
