@@ -10,13 +10,17 @@
 #include "lora.h"
 
 void init(void);
+void init_state(void);
 
 int main(void)
 {
    init();
+   printf("1\n");
    while (!init_lora_state()) {};
-    
-   send_message("AT+MSG=\"device booted\"", "+MSG: Done");
+   printf("2\n");
+   send_message("AT+MSG=\"device booted\"\r\n", "+MSG: Done");
+
+   init_state(); 
 
    while (true)
    {
@@ -25,6 +29,40 @@ int main(void)
          change_state(state.next, state.state_name);
       }
    }
+}
+
+void init_state(void){
+   if (!read_stored_state(get_dispenser()))
+   {
+      printf("Currently stored state is corrupted.\n");
+      change_state(wait_calibrate_state, "wait_calibrate_state");
+   }
+   else
+   {
+      switch (get_dispenser()->state)
+      {
+         case (STATE_NOT_CALIBRATED):
+            change_state(wait_calibrate_state, "wait_calibrate_state");
+            break;
+         case (STATE_CALIBRATED):
+            change_state(wait_dispense_state, "wait_dispense_state");
+            setNumberOfSteps(get_dispenser()->steps_per_rev);
+            break;
+         case (STATE_DISPENSING):
+            change_state(dispense_state, "dispense_state");
+            setNumberOfSteps(get_dispenser()->steps_per_rev);
+            if (get_dispenser()->currently_turning)
+            {
+               printf("Device was turned off mid-rotation.\n");
+               change_state(recalibrate_state, "recalibrate_state");
+            }
+            break;
+         default:
+            change_state(wait_calibrate_state, "wait_calibrate_state");
+            break;
+      }
+   }
+
 }
 
 // We can move this to a separate file
@@ -61,40 +99,4 @@ void init(void)
    i2c_init(I2C, I2C_BAUD);
    gpio_set_function(I2C_SDA_PIN, GPIO_FUNC_I2C);
    gpio_set_function(I2C_SCL_PIN, GPIO_FUNC_I2C);
-
-   if (!read_stored_state(get_dispenser()))
-   {
-      printf("Currently stored state is corrupted.\n");
-      send_message("AT+MSG=\"stored state is corrupted\"", "+MSG: Done");
-      change_state(wait_calibrate_state, "wait_calibrate_state");
-   }
-   else
-   {
-      switch (get_dispenser()->state)
-      {
-         case (STATE_NOT_CALIBRATED):
-            send_message("AT+MSG=\"recovered not calibrated state\"", "+MSG: Done");
-            change_state(wait_calibrate_state, "wait_calibrate_state");
-            break;
-         case (STATE_CALIBRATED):
-            send_message("AT+MSG=\"recovered calibrating state\"", "+MSG: Done");
-            change_state(wait_dispense_state, "wait_dispense_state");
-            setNumberOfSteps(get_dispenser()->steps_per_rev);
-            break;
-         case (STATE_DISPENSING):
-            send_message("AT+MSG=\"recovered dispensing state\"", "+MSG: Done");
-            change_state(dispense_state, "dispense_state");
-            setNumberOfSteps(get_dispenser()->steps_per_rev);
-            if (get_dispenser()->currently_turning)
-            {
-               printf("Device was turned off mid-rotation.\n");
-               send_message("AT+MSG=\"device was turned off mid-rotation\"", "+MSG: Done");
-               change_state(recalibrate_state, "recalibrate_state");
-            }
-            break;
-         default:
-            change_state(wait_calibrate_state, "wait_calibrate_state");
-            break;
-      }
-   }
 }

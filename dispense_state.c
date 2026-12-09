@@ -29,7 +29,7 @@ State dispense_state(dispenser_state_t *dispenser)
       dispenser->pill_log[dispenser->rotations_done - 1] = PILL_HIT;
       store_state(dispenser);
       printf("Pill detected\n");
-      send_message("AT+MSG=\"Pill dispensed\"", "+MSG: Done");
+      send_message("AT+MSG=\"Pill dispensed\"\r\n", "+MSG: Done");
 
    }
 
@@ -44,7 +44,7 @@ State dispense_state(dispenser_state_t *dispenser)
       store_state(dispenser);
 
       last_rotation_us = 0;
-      send_message("AT+MSG=\"dispenser empty\"", "+MSG: Done");
+      send_message("AT+MSG=\"dispenser empty\"\r\n", "+MSG: Done");
       return (State){.next = wait_calibrate_state, .state_name="wait_calibrate_state"};
    }
 
@@ -59,7 +59,7 @@ State dispense_state(dispenser_state_t *dispenser)
       dispenser->pill_log[dispenser->rotations_done - 1] = PILL_NOT_HIT;
       store_state(dispenser);
       printf("Could not detect pill\n");
-      send_message("AT+MSG=\"Pill not dispensed\"", "+MSG: Done");
+      send_message("AT+MSG=\"Pill not dispensed\"\r\n", "+MSG: Done");
       handle_blinking();
    }
 
@@ -79,7 +79,7 @@ State dispense_state(dispenser_state_t *dispenser)
       last_rotation_us = current_time_us;
    }
    
-   return (State){.next = NULL, .state_name=""};
+   return (State){.next = NULL, .state_name="No state"};
 }
 
 void handle_blinking(void)

@@ -24,7 +24,7 @@ State wait_calibrate_state(dispenser_state_t *dispenser)
     gpio_init(WAIT_LED_PIN);
     gpio_set_dir(WAIT_LED_PIN, GPIO_OUT);
       
-      send_message("AT+MSG=\"Waiting on calibration\"", "+MSG: Done");
+      send_message("AT+MSG=\"Waiting on calibration\"\r\n", "+MSG: Done");
     printf("Waiting for calibration: press SW_0\n");
     while (calib_button_pressed()) {
         sleep_ms(WAIT_POLL_MS);
@@ -51,5 +51,5 @@ State wait_calibrate_state(dispenser_state_t *dispenser)
 
     gpio_put(WAIT_LED_PIN, 0);
     printf("Button pressed, starting calibration\n");
-    return (State){.next = calibrate_state};
+    return (State){.next = calibrate_state, .state_name="calibrate_state"};
 }
